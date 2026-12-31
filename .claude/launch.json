@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "--port", "5173"], "port": 5173 },
+    { "name": "dist", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "--dist", "--port", "5174"], "port": 5174 }
+  ]
+}

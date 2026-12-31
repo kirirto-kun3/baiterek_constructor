@@ -1,0 +1,14 @@
+{
+  "name": "rno-baiterek",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node tools/serve.mjs --dist",
+    "test": "node --test model/model.test.js model/shapes.test.js site/js/site.test.js api/lead.test.js build.test.js",
+    "smoke": "node tools/smoke.mjs --dist",
+    "verify": "npm test && npm run build && npm run smoke"
+  }
+}

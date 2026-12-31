@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.scratch/
+.env
+.env.*
+!.env.example
+.vercel/
+# Промежуточный HTML брендбуков: собирается командой node brandbook/build.mjs
+brandbook/*.html

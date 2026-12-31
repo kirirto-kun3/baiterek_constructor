@@ -1,0 +1,9 @@
+# Для сборки сайта нужны только site/, model/, api/ и build.mjs
+agents
+brandbook
+tools
+.claude
+.scratch
+*.test.js
+.env
+.env.*

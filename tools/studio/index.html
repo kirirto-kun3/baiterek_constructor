@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Студия RNO</title>
+<link rel="stylesheet" href="../../brandbook/fonts/fonts.css">
+<canvas id="c"></canvas>
+<script type="module">
+  import { createRenderer } from './renderer.js';
+  import { SHOTS } from './shots.js';
+  const q = new URLSearchParams(location.search), scale = +q.get('scale') || 1, samples = +q.get('samples') || 420;
+  const post = (path, body) => fetch(path, { method: 'POST', body });
+  try {
+    const r = createRenderer(document.getElementById('c'));
+    await post('/log', 'GPU: ' + r.gpu);
+    const names = q.get('shots') === 'all' ? Object.keys(SHOTS) : q.get('shots').split(',');
+    for (const name of names) {
+      if (!SHOTS[name]) throw new Error('Нет кадра «' + name + '». Есть: ' + Object.keys(SHOTS).join(', '));
+      const t = performance.now(), extra = await SHOTS[name](r, { scale, samples, post });
+      if (!extra?.skip) await post('/save?name=' + encodeURIComponent(name + '.webp'), await r.image());
+      await post('/log', name + ': ' + ((performance.now() - t) / 1000).toFixed(1) + ' с');
+    }
+    await post('/done', '');
+  } catch (e) { await post('/fail', String(e.stack || e)); }
+</script>
